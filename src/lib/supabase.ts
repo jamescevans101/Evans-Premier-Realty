@@ -5,7 +5,7 @@
 // ============================================================
 
 import { createClient } from '@supabase/supabase-js'
-import type { Listing, ListingFilters, SearchResults } from '@/types/listings'
+import type { Listing, ListingFilters, SearchResults, SimplyRETSListing } from '@/types/listings'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -138,7 +138,7 @@ export async function getNeighborhoodListings(
 // Upsert listings from sync job
 // ============================================================
 export async function upsertListings(
-  listings: Array<Record<string, unknown>>
+  listings: SimplyRETSListing[]
 ): Promise<{ inserted: number; updated: number; errors: number }> {
   const supabase = createServerClient()
 
