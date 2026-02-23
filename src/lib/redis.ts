@@ -70,12 +70,13 @@ export const CacheKeys = {
 }
 
 // Simple hash for filter objects
-export function hashFilters(filters: Record<string, unknown>): string {
-  const sorted = Object.keys(filters)
+export function hashFilters(filters: object): string {
+  const f = filters as Record<string, unknown>
+  const sorted = Object.keys(f)
     .sort()
     .reduce<Record<string, unknown>>((acc, key) => {
-      if (filters[key] !== undefined && filters[key] !== null) {
-        acc[key] = filters[key]
+      if (f[key] !== undefined && f[key] !== null) {
+        acc[key] = f[key]
       }
       return acc
     }, {})

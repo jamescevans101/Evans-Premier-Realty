@@ -49,7 +49,8 @@ export default async function NeighborhoodPage({ params }: NeighborhoodPageProps
 
   // Parallel data fetch with Redis cache
   const cacheKey = `neighborhood:${slug}`
-  let stats = await getCachedNeighborhoodStats<{ medianPrice: number; avgDaysOnMarket: number; pricePerSqft: number }>(cacheKey)
+  type NeighborhoodStats = { medianPrice: number | null; avgDaysOnMarket: number | null; activeCount: number; pricePerSqft: number | null }
+  let stats = await getCachedNeighborhoodStats<NeighborhoodStats>(cacheKey)
 
   if (!stats) {
     stats = await fetchNeighborhoodStats(hood.searchTerms).catch(() => null)
@@ -115,9 +116,9 @@ export default async function NeighborhoodPage({ params }: NeighborhoodPageProps
             {stats && (
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { label: 'Median Price', value: formatPrice(stats.medianPrice), icon: Home },
-                  { label: 'Avg Days on Market', value: stats.avgDaysOnMarket.toString(), icon: TrendingUp },
-                  { label: 'Price / sq ft', value: formatPrice(stats.pricePerSqft), icon: MapPin },
+                  { label: 'Median Price', value: stats.medianPrice ? formatPrice(stats.medianPrice) : '—', icon: Home },
+                  { label: 'Avg Days on Market', value: stats.avgDaysOnMarket != null ? stats.avgDaysOnMarket.toString() : '—', icon: TrendingUp },
+                  { label: 'Price / sq ft', value: stats.pricePerSqft ? formatPrice(stats.pricePerSqft) : '—', icon: MapPin },
                 ].map(({ label, value, icon: Icon }) => (
                   <div key={label} className="bg-white rounded-xl p-5 shadow-card text-center">
                     <Icon className="w-6 h-6 text-blue mx-auto mb-2" />
@@ -222,7 +223,7 @@ export default async function NeighborhoodPage({ params }: NeighborhoodPageProps
               </a>
 
               <ContactForm
-                source={`neighborhood-${slug}`}
+                source="contact"
                 compact
               />
             </div>

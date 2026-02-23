@@ -10,23 +10,21 @@ export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams
 
   const filters: ListingFilters = {
-    city:      sp.get('city')      ?? undefined,
-    minPrice:  sp.get('minPrice')  ? Number(sp.get('minPrice'))  : undefined,
-    maxPrice:  sp.get('maxPrice')  ? Number(sp.get('maxPrice'))  : undefined,
-    beds:      sp.get('beds')      ? Number(sp.get('beds'))      : undefined,
-    baths:     sp.get('baths')     ? Number(sp.get('baths'))     : undefined,
-    minSqft:   sp.get('minSqft')   ? Number(sp.get('minSqft'))   : undefined,
-    maxSqft:   sp.get('maxSqft')   ? Number(sp.get('maxSqft'))   : undefined,
-    type:      sp.get('type')      ?? undefined,
-    status:    (sp.get('status')   ?? 'Active') as ListingFilters['status'],
-    sort:      (sp.get('sort')     ?? 'newest') as ListingFilters['sort'],
-    page:      sp.get('page')      ? Number(sp.get('page'))      : 1,
-    limit:     sp.get('limit')     ? Number(sp.get('limit'))     : 24,
-    pool:      sp.get('pool') === 'true'   ? true : undefined,
-    garage:    sp.get('garage') === 'true' ? true : undefined,
+    location:     sp.get('city') ?? sp.get('location') ?? undefined,
+    minPrice:     sp.get('minPrice')  ? Number(sp.get('minPrice'))  : undefined,
+    maxPrice:     sp.get('maxPrice')  ? Number(sp.get('maxPrice'))  : undefined,
+    minBeds:      sp.get('beds')      ? Number(sp.get('beds'))      : undefined,
+    minBaths:     sp.get('baths')     ? Number(sp.get('baths'))     : undefined,
+    minSqft:      sp.get('minSqft')   ? Number(sp.get('minSqft'))   : undefined,
+    maxSqft:      sp.get('maxSqft')   ? Number(sp.get('maxSqft'))   : undefined,
+    propertyType: sp.get('type')      ?? undefined,
+    status:       sp.get('status')    ?? 'Active',
+    sortBy:       (sp.get('sort') ?? sp.get('sortBy') ?? 'newest') as ListingFilters['sortBy'],
+    page:         sp.get('page')      ? Number(sp.get('page'))      : 1,
+    limit:        sp.get('limit')     ? Number(sp.get('limit'))     : 24,
+    pool:         sp.get('pool') === 'true' ? true : undefined,
+    garageSpaces: sp.get('garage') === 'true' ? 1 : undefined,
     yearBuiltMin: sp.get('yearBuiltMin') ? Number(sp.get('yearBuiltMin')) : undefined,
-    yearBuiltMax: sp.get('yearBuiltMax') ? Number(sp.get('yearBuiltMax')) : undefined,
-    subdivision: sp.get('subdivision') ?? undefined,
   }
 
   // Check Redis cache
