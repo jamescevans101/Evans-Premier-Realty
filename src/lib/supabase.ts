@@ -157,7 +157,28 @@ export async function upsertListings(
 // ============================================================
 // Lead / saved search operations
 // ============================================================
-export async function saveLead(
+export async function saveLead(data: {
+  name: string
+  email: string
+  phone?: string
+  message?: string
+  source?: string
+  listing_mls_id?: string
+  property_address?: string
+}): Promise<void> {
+  const supabase = createServerClient()
+  await supabase.from('leads').insert({
+    name:             data.name,
+    email:            data.email,
+    phone:            data.phone ?? null,
+    message:          data.message ?? null,
+    source:           data.source ?? 'contact',
+    listing_mls_id:   data.listing_mls_id ?? null,
+    property_address: data.property_address ?? null,
+  })
+}
+
+export async function saveSearch(
   userId: string,
   name: string,
   filters: ListingFilters

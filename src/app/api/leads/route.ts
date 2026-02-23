@@ -3,12 +3,14 @@ import { z } from 'zod'
 import { sendLeadToLofty } from '@/lib/lofty'
 import { saveLead } from '@/lib/supabase'
 
+const SOURCE_VALUES = ['contact', 'valuation', 'buyers-playbook', 'property-inquiry', 'saved-search'] as const
+
 const schema = z.object({
   name:            z.string().min(2),
   email:           z.string().email(),
   phone:           z.string().optional(),
   message:         z.string().min(1),
-  source:          z.string().optional().default('website'),
+  source:          z.enum(SOURCE_VALUES).optional().default('contact'),
   listingId:       z.string().optional(),
   propertyAddress: z.string().optional(),
 })
