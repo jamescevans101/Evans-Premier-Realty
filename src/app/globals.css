@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 95.3%;
+    --foreground: 220 28% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 28% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 28% 17%;
+    --primary: 214 76% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 198 54% 88%;
+    --secondary-foreground: 220 28% 17%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 198 54% 88%;
+    --accent-foreground: 220 28% 17%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 214 76% 43%;
+    --radius: 0.5rem;
+
+    /* Evans Premier Brand */
+    --navy: #0A1628;
+    --blue: #1B6EC2;
+    --light-blue: #D5E8F0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Mapbox GL overrides */
+  .mapboxgl-map {
+    @apply font-sans;
+  }
+
+  .mapboxgl-popup-content {
+    @apply rounded-lg shadow-card-hover p-0 overflow-hidden;
+  }
+
+  .mapboxgl-popup-close-button {
+    @apply text-lg text-gray-500 hover:text-gray-800 pr-2;
+  }
+}
+
+@layer components {
+  /* IDX Compliance — never reduce these sizes */
+  .idx-attribution {
+    @apply text-sm leading-5;
+    font-size: max(14px, 0.875rem);
+  }
+
+  /* Property card hover animation */
+  .listing-card {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .listing-card:hover {
+    @apply -translate-y-1 shadow-card-hover;
+  }
+
+  /* Hero overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 22, 40, 0.55) 0%,
+      rgba(10, 22, 40, 0.75) 60%,
+      rgba(10, 22, 40, 0.90) 100%
+    );
+  }
+
+  /* Section containers */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-3 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+
+  /* Secondary / outline button */
+  .btn-outline {
+    @apply border-2 border-white text-white hover:bg-white hover:text-navy font-semibold px-6 py-3 rounded-md transition-colors duration-150;
+  }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full rounded-md border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors;
+  }
+
+  /* Search bar */
+  .search-bar {
+    @apply bg-white rounded-xl shadow-xl border border-gray-100 p-4 flex flex-wrap gap-3 items-end;
+  }
+}
+
+/* Mapbox GL required styles */
+.mapboxgl-ctrl-logo { display: none !important; }
+
+/* Price range slider custom styles */
+input[type="range"] {
+  @apply accent-blue-700;
+}
+
+/* Animate in for listing cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.35s ease-out forwards;
+}
