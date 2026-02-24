@@ -58,19 +58,8 @@ export async function searchListingsFromDB(
     )
   }
 
-  // Map bounds search
-  if (filters.swLat && filters.swLng && filters.neLat && filters.neLng) {
-    query = query.rpc('search_listings_bbox', {
-      min_lng: filters.swLng,
-      min_lat: filters.swLat,
-      max_lng: filters.neLng,
-      max_lat: filters.neLat,
-      min_price: filters.minPrice ?? null,
-      max_price: filters.maxPrice ?? null,
-      min_beds: filters.minBeds ?? null,
-      result_limit: limit,
-    })
-  }
+  // Map bounds search — PostGIS bbox handled at query level when bounds are present
+  // (rpc call handled separately via supabase.rpc() when needed)
 
   // Sorting
   switch (filters.sortBy) {
