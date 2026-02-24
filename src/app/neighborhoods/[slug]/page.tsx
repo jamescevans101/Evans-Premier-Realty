@@ -12,8 +12,8 @@ import { ContactForm } from '@/components/forms/ContactForm'
 import { formatPrice } from '@/lib/utils'
 import type { NeighborhoodSlug } from '@/types/listings'
 
-// ISR — revalidate neighborhood data hourly
-export const revalidate = 3600
+// Force dynamic rendering — page uses no-store fetches (simplyrets) and Redis
+export const dynamic = 'force-dynamic'
 
 interface NeighborhoodPageProps {
   params: Promise<{ slug: string }>
