@@ -70,7 +70,7 @@ export function MortgageCalculator() {
   const breakdown = [
     { label: 'Principal & Interest', value: result.monthlyPI,        color: 'bg-navy' },
     { label: 'Property Tax',         value: result.monthlyTax,       color: 'bg-blue' },
-    { label: 'Homeowner\'s Insurance',value: result.monthlyInsurance, color: 'bg-light-blue' },
+    { label: 'Homeowner\'s Insurance',value: result.monthlyInsurance, color: 'bg-blue/60' },
     ...(result.monthlyPMI > 0
       ? [{ label: 'PMI (< 20% down)', value: result.monthlyPMI, color: 'bg-gray-400' }]
       : []),
@@ -178,7 +178,7 @@ export function MortgageCalculator() {
         {/* Results */}
         <div className="space-y-4">
           {/* Total monthly */}
-          <div className="bg-navy rounded-xl p-5 text-center">
+          <div className="bg-navy rounded-xl p-5 text-center shadow-lg shadow-navy/20">
             <p className="text-white/60 text-sm mb-1">Est. Monthly Payment</p>
             <p className="text-4xl font-extrabold text-white">{fmt(result.totalMonthly)}</p>
             <p className="text-white/40 text-xs mt-1">per month</p>

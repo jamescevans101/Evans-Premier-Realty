@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Phone, Mail, Facebook, Instagram, MapPin, Equal } from 'lucide-react'
 
 const FOOTER_LINKS = {
@@ -29,7 +30,7 @@ export function Footer() {
 
           {/* Buyers column */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-light-blue mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-400 mb-4">
               Buyers
             </h3>
             <ul className="space-y-2.5">
@@ -48,7 +49,7 @@ export function Footer() {
 
           {/* Sellers column */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-light-blue mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-400 mb-4">
               Sellers
             </h3>
             <ul className="space-y-2.5">
@@ -67,7 +68,7 @@ export function Footer() {
 
           {/* Legal column */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-light-blue mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-400 mb-4">
               Legal
             </h3>
             <ul className="space-y-2.5">
@@ -87,15 +88,19 @@ export function Footer() {
           {/* Contact / Logo block */}
           <div>
             {/* Brand */}
-            <div className="mb-5">
-              <div className="flex flex-col leading-tight mb-1">
-                <span className="text-white font-bold tracking-wide uppercase">
-                  Evans Premier Realty Group
-                </span>
-                <span className="text-light-blue text-sm tracking-wider uppercase">
-                  Sponsored by lpt Realty
-                </span>
-              </div>
+            <div className="mb-6">
+              <Link href="/" className="inline-block">
+                <Image
+                  src="https://evanspremierrealty.com/wp-content/uploads/2023/07/site-logo.svg"
+                  alt="Evans Premier Realty Group"
+                  width={160}
+                  height={40}
+                  className="h-8 w-auto mb-2"
+                />
+              </Link>
+              <p className="text-blue-400 text-[10px] font-bold tracking-widest uppercase mt--1">
+                Sponsored by lpt Realty
+              </p>
             </div>
 
             {/* Contact info */}

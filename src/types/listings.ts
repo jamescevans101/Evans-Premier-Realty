@@ -265,6 +265,8 @@ export interface LeadFormData {
   email: string
   phone?: string
   message?: string
+  interest?: string       // From multi-step step 1
+  timeline?: string       // From multi-step step 2
   source: 'contact' | 'valuation' | 'buyers-playbook' | 'property-inquiry' | 'saved-search'
   propertyAddress?: string
   listingId?: string

@@ -43,6 +43,14 @@ export async function sendLeadToLofty(data: LeadFormData): Promise<boolean> {
   if (data.listingId) {
     payload.custom_fields!['listing_mls_id'] = data.listingId
   }
+  if (data.interest) {
+    payload.custom_fields!['interest'] = data.interest
+    payload.tags!.push(`interest-${data.interest.toLowerCase().replace(/\s+/g, '-')}`)
+  }
+  if (data.timeline) {
+    payload.custom_fields!['timeline'] = data.timeline
+    payload.tags!.push(`timeline-${data.timeline.toLowerCase().replace(/\s+/g, '-')}`)
+  }
 
   try {
     const res = await fetch(LOFTY_WEBHOOK_URL, {

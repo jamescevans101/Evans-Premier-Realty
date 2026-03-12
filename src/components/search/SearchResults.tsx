@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { MapPin, AlertCircle, ArrowLeft, ArrowRight } from 'lucide-react'
 import { ListingCard } from '@/components/listing/ListingCard'
-import { searchListingsFromDB } from '@/lib/supabase'
+import { searchListingsPaginated } from '@/lib/simplyrets'
 import { formatNumber } from '@/lib/utils'
 import type { ListingFilters } from '@/types/listings'
 
@@ -33,10 +33,10 @@ export async function SearchResults({ searchParams: sp }: SearchResultsProps) {
     limit:        24,
   }
 
-  let results = { listings: [], total: 0, page: 1, totalPages: 0, hasMore: false } as Awaited<ReturnType<typeof searchListingsFromDB>>
+  let results = { listings: [], total: 0, page: 1, totalPages: 0, hasMore: false } as Awaited<ReturnType<typeof searchListingsPaginated>>
 
   try {
-    results = await searchListingsFromDB(filters)
+    results = await searchListingsPaginated(filters)
   } catch (err) {
     console.error('[SearchResults] DB error:', err)
     return (

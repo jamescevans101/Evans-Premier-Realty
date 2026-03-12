@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'd2bd5h5te3s67r.cloudfront.net',
+      },
     ],
   },
   // Enable React strict mode for better development experience
@@ -57,6 +61,37 @@ const nextConfig: NextConfig = {
       {
         source: '/home-valuation',
         destination: '/sell',
+        permanent: true,
+      },
+      // Area Landing Pages Redirects from Elementor
+      {
+        source: '/alamo-heights',
+        destination: '/neighborhoods/alamo-heights',
+        permanent: true,
+      },
+      {
+        source: '/far-west-side',
+        destination: '/neighborhoods/alamo-ranch',
+        permanent: true,
+      },
+      {
+        source: '/stone-oak',
+        destination: '/neighborhoods/stone-oak',
+        permanent: true,
+      },
+      {
+        source: '/boerne',
+        destination: '/neighborhoods/boerne',
+        permanent: true,
+      },
+      {
+        source: '/helotes',
+        destination: '/neighborhoods/helotes',
+        permanent: true,
+      },
+      {
+        source: '/the-dominion',
+        destination: '/neighborhoods/the-dominion',
         permanent: true,
       },
     ]

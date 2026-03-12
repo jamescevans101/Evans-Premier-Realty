@@ -22,14 +22,14 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background">
 
       {/* ── Hero ── */}
-      <section className="bg-navy py-16 sm:py-20">
+      <section className="bg-navy py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-light-blue text-sm font-semibold uppercase tracking-widest mb-3">Let's Talk</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+          <p className="text-blue text-sm font-semibold uppercase tracking-widest mb-4">Book Your Strategy Call</p>
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-white mb-6 uppercase tracking-tight">
             Ready to Take the Next Step?
           </h1>
-          <p className="text-white/70 text-lg max-w-xl mx-auto">
-            Whether you're buying, selling, or just exploring your options — James is ready to help. The first conversation is free, no obligation.
+          <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
+            Please provide these details so I can be prepared for our call. Whether you're buying, selling, or just exploring — the first conversation is always on me.
           </p>
         </div>
       </section>
@@ -131,15 +131,15 @@ export default function ContactPage() {
             </div>
 
             {/* Book a call */}
-            <div className="bg-light-blue rounded-xl p-5">
-              <Calendar className="w-6 h-6 text-navy mb-3" />
-              <h3 className="font-bold text-navy mb-1">Book a Strategy Call</h3>
-              <p className="text-sm text-navy/70 leading-relaxed mb-4">
+            <div className="bg-blue rounded-xl p-6 shadow-lg shadow-blue/20">
+              <Calendar className="w-6 h-6 text-white mb-4" />
+              <h3 className="font-bold text-white text-lg mb-2">Book a Strategy Call</h3>
+              <p className="text-white/80 text-sm leading-relaxed mb-6">
                 30 minutes with James to talk through your goals, timeline, and what the market looks like right now.
               </p>
               <a
                 href="tel:+12105007980"
-                className="block text-center bg-navy hover:bg-[#1B6EC2] text-white font-semibold text-sm py-2.5 rounded-lg transition-colors"
+                className="block text-center bg-navy hover:bg-navy/80 text-white font-bold text-sm py-3 rounded-xl transition-all"
               >
                 Call 210-500-7980
               </a>

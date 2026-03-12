@@ -85,10 +85,10 @@ export default function SellerResourcesPage() {
     <div className="min-h-screen bg-background">
 
       {/* ── Hero ── */}
-      <section className="bg-navy py-16 sm:py-20">
+      <section className="bg-navy py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-light-blue text-sm font-semibold uppercase tracking-widest mb-3">Seller Resources</p>
+            <p className="text-blue text-sm font-semibold uppercase tracking-widest mb-3">Seller Resources</p>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
               Everything You Need to Sell Smart
             </h1>
@@ -97,7 +97,7 @@ export default function SellerResourcesPage() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/sell"
-                className="inline-flex items-center gap-2 bg-[#1B6EC2] hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                className="inline-flex items-center gap-2 bg-blue hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-lg shadow-blue/20">
                 <TrendingUp className="w-4 h-4" /> Get a Free Home Valuation
               </Link>
               <a href="tel:+12105007980"
@@ -149,7 +149,7 @@ export default function SellerResourcesPage() {
                 ))}
               </div>
             </div>
-            <div className="bg-navy rounded-xl p-6">
+            <div className="bg-navy rounded-xl p-6 shadow-2xl">
               <h3 className="text-white font-bold text-lg mb-2">Get Your Free CMA</h3>
               <p className="text-white/60 text-sm mb-5">
                 James will run a full Comparative Market Analysis for your home — no obligation, no pressure.
@@ -231,14 +231,14 @@ export default function SellerResourcesPage() {
 
       {/* ── Bottom CTA ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-navy rounded-2xl p-8 sm:p-12 text-center">
+        <div className="bg-navy rounded-2xl p-8 sm:p-12 text-center shadow-2xl">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to List Your Home?</h2>
           <p className="text-white/70 mb-8 max-w-xl mx-auto">
             James is ready to walk through your home, run your CMA, and build a listing strategy designed to maximize your net proceeds.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/sell"
-              className="inline-flex items-center gap-2 bg-[#1B6EC2] hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+              className="inline-flex items-center gap-2 bg-blue hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-lg shadow-blue/20">
               Request a Free CMA
             </Link>
             <a href="tel:+12105007980"

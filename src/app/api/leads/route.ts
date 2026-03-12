@@ -10,6 +10,8 @@ const schema = z.object({
   email:           z.string().email(),
   phone:           z.string().optional(),
   message:         z.string().min(1),
+  interest:        z.string().optional(),
+  timeline:        z.string().optional(),
   source:          z.enum(SOURCE_VALUES).optional().default('contact'),
   listingId:       z.string().optional(),
   propertyAddress: z.string().optional(),
@@ -32,6 +34,8 @@ export async function POST(req: NextRequest) {
       phone:   data.phone,
       message: data.message,
       source:  data.source,
+      interest: data.interest,
+      timeline: data.timeline,
       listingId: data.listingId,
       propertyAddress: data.propertyAddress,
     }

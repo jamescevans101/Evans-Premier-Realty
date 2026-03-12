@@ -7,10 +7,12 @@ import { z } from 'zod'
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 
 const schema = z.object({
-  name:    z.string().min(2, 'Name is required'),
-  email:   z.string().email('Valid email required'),
-  phone:   z.string().optional(),
-  message: z.string().min(1, 'Message is required'),
+  name:     z.string().min(2, 'Name is required'),
+  email:    z.string().email('Valid email required'),
+  phone:    z.string().optional(),
+  message:  z.string().optional(),
+  interest: z.string().min(1, 'Please select an option'),
+  timeline: z.string().min(1, 'Please select a timeline'),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -32,22 +34,41 @@ export function ContactForm({
   propertyAddress,
   compact = false,
 }: ContactFormProps) {
+  const [step, setStep] = useState(1)
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
-
-  const defaultMessage = propertyAddress
-    ? `I'm interested in ${propertyAddress}. Please contact me with more information.`
-    : ''
 
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
+    trigger,
     formState: { errors },
     reset,
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { message: defaultMessage },
+    defaultValues: {
+      interest: '',
+      timeline: '',
+      message: propertyAddress ? `I'm interested in ${propertyAddress}.` : '',
+    },
   })
+
+  // Track values for custom radio buttons
+  const currentInterest = watch('interest')
+  const currentTimeline = watch('timeline')
+
+  const nextStep = async () => {
+    let fieldsToValidate: (keyof FormValues)[] = []
+    if (step === 1) fieldsToValidate = ['interest']
+    if (step === 2) fieldsToValidate = ['timeline']
+
+    const isValid = await trigger(fieldsToValidate)
+    if (isValid) setStep(step + 1)
+  }
+
+  const prevStep = () => setStep(step - 1)
 
   const onSubmit = async (data: FormValues) => {
     setStatus('loading')
@@ -62,6 +83,7 @@ export function ContactForm({
           source,
           listingId,
           propertyAddress,
+          message: data.message || `Interest: ${data.interest}, Timeline: ${data.timeline}`,
         }),
       })
 
@@ -111,82 +133,199 @@ export function ContactForm({
     : 'text-xs text-red-500 mt-0.5'
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className={compact ? 'space-y-3' : 'space-y-4'}>
-
-      <div>
-        <label className={labelCls}>Name *</label>
-        <input
-          {...register('name')}
-          type="text"
-          placeholder="Your full name"
-          className={inputCls}
-          autoComplete="name"
-        />
-        {errors.name && <p className={errCls}>{errors.name.message}</p>}
-      </div>
-
-      <div>
-        <label className={labelCls}>Email *</label>
-        <input
-          {...register('email')}
-          type="email"
-          placeholder="you@email.com"
-          className={inputCls}
-          autoComplete="email"
-        />
-        {errors.email && <p className={errCls}>{errors.email.message}</p>}
-      </div>
-
-      <div>
-        <label className={labelCls}>Phone</label>
-        <input
-          {...register('phone')}
-          type="tel"
-          placeholder="210-555-0000"
-          className={inputCls}
-          autoComplete="tel"
-        />
-      </div>
-
-      <div>
-        <label className={labelCls}>Message *</label>
-        <textarea
-          {...register('message')}
-          rows={compact ? 3 : 4}
-          placeholder={propertyAddress ? `I'm interested in this property...` : 'How can James help you?'}
-          className={`${inputCls} resize-none`}
-        />
-        {errors.message && <p className={errCls}>{errors.message.message}</p>}
-      </div>
-
-      {status === 'error' && (
-        <div className={`flex items-center gap-2 rounded-lg px-3 py-2 ${compact ? 'bg-red-500/20 text-red-300' : 'bg-red-50 text-red-600'} text-xs`}>
-          <AlertCircle className="w-4 h-4 flex-shrink-0" />
-          {errorMsg}
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className={compact ? 'space-y-4' : 'space-y-5'}>
+      {/* Progress Bar */}
+      {!compact && (
+        <div className="flex gap-2 mb-6">
+          {[1, 2, 3].map((s) => (
+            <div
+              key={s}
+              className={`h-1.5 flex-1 rounded-full transition-colors ${
+                s <= step ? 'bg-blue' : 'bg-gray-100'
+              }`}
+            />
+          ))}
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={status === 'loading'}
-        className={`w-full flex items-center justify-center gap-2 font-semibold rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
-          compact
-            ? 'py-2.5 text-sm bg-[#1B6EC2] hover:bg-blue-500 text-white'
-            : 'py-3 text-sm bg-navy hover:bg-[#1B6EC2] text-white'
-        }`}
-      >
-        {status === 'loading' ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            Sending…
-          </>
-        ) : (
-          'Send Message'
-        )}
-      </button>
+      {/* Step 1: Interest */}
+      {step === 1 && (
+        <div className="space-y-4">
+          <div>
+            <label className={labelCls}>What Can I Help With? *</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+              {[
+                'I am looking to buy',
+                'I am looking to sell',
+                'I am looking to buy and sell',
+                'Something else',
+              ].map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => {
+                    setValue('interest', opt)
+                    trigger('interest')
+                  }}
+                  className={`px-4 py-3 rounded-xl border text-sm font-medium transition-all text-left ${
+                    currentInterest === opt
+                      ? 'bg-blue border-blue text-white shadow-sm'
+                      : 'bg-white border-gray-100 text-gray-600 hover:border-gray-300'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+            {errors.interest && <p className={errCls}>{errors.interest.message}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={nextStep}
+            className={`w-full py-3 bg-navy hover:bg-blue text-white rounded-xl font-bold transition-all shadow-lg shadow-navy/10 mt-4`}
+          >
+            Continue
+          </button>
+        </div>
+      )}
 
-      <p className={`text-center ${compact ? 'text-white/40 text-xs' : 'text-gray-400 text-xs'}`}>
-        Your info is never sold or shared.
+      {/* Step 2: Timeline */}
+      {step === 2 && (
+        <div className="space-y-4">
+          <div>
+            <label className={labelCls}>What's Your Timeline? *</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+              {[
+                '1-3 Months',
+                '4-6 Months',
+                '6-12 Months',
+                'Just Researching',
+              ].map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => {
+                    setValue('timeline', opt)
+                    trigger('timeline')
+                  }}
+                  className={`px-4 py-3 rounded-xl border text-sm font-medium transition-all text-left ${
+                    currentTimeline === opt
+                      ? 'bg-blue border-blue text-white shadow-sm'
+                      : 'bg-white border-gray-100 text-gray-600 hover:border-gray-300'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+            {errors.timeline && <p className={errCls}>{errors.timeline.message}</p>}
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={prevStep}
+              className="px-4 py-3 border border-gray-200 text-gray-500 rounded-xl font-medium"
+            >
+              Back
+            </button>
+            <button
+              type="button"
+              onClick={nextStep}
+              className="flex-1 py-3 bg-navy hover:bg-blue text-white rounded-xl font-bold transition-all shadow-lg shadow-navy/10"
+            >
+              Almost There
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Step 3: Contact Info */}
+      {step === 3 && (
+        <div className="space-y-4">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className={labelCls}>Name *</label>
+              <input
+                {...register('name')}
+                type="text"
+                placeholder="First & Last Name"
+                className={inputCls}
+                autoComplete="name"
+              />
+              {errors.name && <p className={errCls}>{errors.name.message}</p>}
+            </div>
+            <div>
+              <label className={labelCls}>Phone</label>
+              <input
+                {...register('phone')}
+                type="tel"
+                placeholder="210-555-0000"
+                className={inputCls}
+                autoComplete="tel"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className={labelCls}>Email *</label>
+            <input
+              {...register('email')}
+              type="email"
+              placeholder="you@email.com"
+              className={inputCls}
+              autoComplete="email"
+            />
+            {errors.email && <p className={errCls}>{errors.email.message}</p>}
+          </div>
+
+          {!compact && (
+            <div>
+              <label className={labelCls}>Message (Optional)</label>
+              <textarea
+                {...register('message')}
+                rows={3}
+                placeholder="Anything else you'd like James to know?"
+                className={`${inputCls} resize-none`}
+              />
+            </div>
+          )}
+
+          {status === 'error' && (
+            <div className={`flex items-center gap-2 rounded-lg px-3 py-2 bg-red-50 text-red-600 text-xs`}>
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              {errorMsg}
+            </div>
+          )}
+
+          <div className="flex gap-2 pt-2">
+            <button
+              type="button"
+              onClick={prevStep}
+              disabled={status === 'loading'}
+              className="px-4 py-3 border border-gray-200 text-gray-500 rounded-xl font-medium disabled:opacity-50"
+            >
+              Back
+            </button>
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className="flex-1 flex items-center justify-center gap-2 py-3 bg-blue hover:bg-blue-600 text-white rounded-xl font-bold transition-all shadow-lg shadow-blue/20"
+            >
+              {status === 'loading' ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                'Submit'
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <p className="text-center text-[10px] text-gray-400 mt-4 leading-relaxed">
+        By submitting this form, you agree to being contacted by Evans Premier Realty via text, call, or email. Your info is never sold or shared.
       </p>
     </form>
   )

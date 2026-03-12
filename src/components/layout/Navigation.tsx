@@ -87,20 +87,21 @@ export function Navigation() {
           <div className="flex items-center justify-between h-16 lg:h-20">
 
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 flex-shrink-0">
-              <div className="flex items-center gap-2">
-                {/* Evans Premier logo — replace with actual image */}
-                <div className="flex flex-col leading-tight">
-                  <span className="text-white font-bold text-sm tracking-wide uppercase">
-                    Evans Premier
-                  </span>
-                  <span className="text-light-blue text-xs tracking-widest uppercase">
-                    Realty Group
-                  </span>
-                </div>
-                <div className="h-8 w-px bg-white/30 mx-1" />
-                {/* lpt Realty co-brand */}
-                <span className="text-white/70 text-xs font-medium tracking-wider uppercase">
+            <Link href="/" className="flex items-center gap-3 flex-shrink-0 group">
+              <div className="flex items-center gap-3">
+                <Image
+                  src="https://evanspremierrealty.com/wp-content/uploads/2023/07/site-logo.svg"
+                  alt="Evans Premier Realty Group"
+                  width={350}
+                  height={80}
+                  className={cn(
+                    "h-10 lg:h-14 w-auto transition-all",
+                    isScrolled ? "brightness-100" : "brightness-100"
+                  )}
+                  priority
+                />
+                <div className="h-8 w-px bg-white/20 hidden sm:block" />
+                <span className="text-white/60 text-[10px] font-medium tracking-[0.2em] uppercase hidden sm:block leading-none mt-1">
                   lpt Realty
                 </span>
               </div>
@@ -117,7 +118,7 @@ export function Navigation() {
                 >
                   <button
                     className={cn(
-                      'flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-md transition-colors duration-150',
+                      'flex items-center gap-1 px-4 py-2 text-[15px] font-bold rounded-md transition-colors duration-150 tracking-wide',
                       navTextColor,
                       'hover:text-light-blue hover:bg-white/10'
                     )}
@@ -138,7 +139,7 @@ export function Navigation() {
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-light-blue hover:text-navy transition-colors duration-100"
+                          className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue/10 hover:text-brand-charcoal transition-colors duration-100"
                         >
                           {child.label}
                         </Link>
@@ -160,7 +161,7 @@ export function Navigation() {
               </a>
               <Link
                 href="/sell"
-                className="bg-blue-700 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors duration-150"
+                className="bg-blue hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors duration-150"
               >
                 Free Home Valuation
               </Link>
@@ -234,7 +235,7 @@ export function Navigation() {
               </a>
               <Link
                 href="/sell"
-                className="block text-center w-full py-3 bg-blue-700 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors"
+                className="block text-center w-full py-3 bg-blue hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors"
                 onClick={() => setMobileOpen(false)}
               >
                 Free Home Valuation

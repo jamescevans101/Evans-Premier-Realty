@@ -56,11 +56,11 @@ export default function BuyerResourcesPage() {
 
       {/* ── Hero ── */}
       <section className="relative bg-navy overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-navy via-[#0d2240] to-[#1B6EC2]/30" />
+        <div className="absolute inset-0 bg-gradient-to-br from-navy via-[#0d2240] to-blue/30" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-light-blue text-sm font-semibold uppercase tracking-widest mb-3">
+              <p className="text-blue text-sm font-semibold uppercase tracking-widest mb-3">
                 Buyer Resources
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-5">
@@ -72,7 +72,7 @@ export default function BuyerResourcesPage() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#calculators"
-                  className="inline-flex items-center gap-2 bg-[#1B6EC2] hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-2 bg-blue hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
                 >
                   <Calculator className="w-4 h-4" /> Use the Calculators
                 </a>
@@ -131,12 +131,12 @@ export default function BuyerResourcesPage() {
 
       {/* ── Buyer's Guide download ── */}
       <section id="guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-navy rounded-2xl overflow-hidden">
+        <div className="bg-navy rounded-2xl overflow-hidden shadow-2xl">
           <div className="grid lg:grid-cols-2">
             <div className="p-8 sm:p-12">
-              <p className="text-light-blue text-sm font-semibold uppercase tracking-widest mb-3">Free Download</p>
+              <p className="text-blue text-sm font-semibold uppercase tracking-widest mb-3">Free Download</p>
               <h2 className="text-3xl font-bold text-white mb-4">
-                The San Antonio<br />Buyer's Playbook
+                The San Antonio<br />Buyer&apos;s Playbook
               </h2>
               <p className="text-white/70 leading-relaxed mb-6">
                 James's complete guide to buying in San Antonio — what to expect at every step, how to win in a competitive market, and what to watch out for that most buyers miss.
@@ -150,14 +150,14 @@ export default function BuyerResourcesPage() {
                   'Closing cost breakdown — no surprises',
                 ].map(item => (
                   <li key={item} className="flex items-center gap-2 text-white/80 text-sm">
-                    <CheckCircle className="w-4 h-4 text-light-blue flex-shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-blue flex-shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-[#1B6EC2] hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                className="inline-flex items-center gap-2 bg-blue hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
               >
                 <Download className="w-4 h-4" />
                 Get My Free Guide
@@ -201,7 +201,7 @@ export default function BuyerResourcesPage() {
             </p>
             <a
               href="tel:+12105007980"
-              className="inline-flex items-center gap-2 bg-navy hover:bg-[#1B6EC2] text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-navy hover:bg-blue text-white font-semibold px-6 py-3 rounded-lg transition-colors"
             >
               <Phone className="w-4 h-4" />
               Call James — 210-500-7980

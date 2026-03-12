@@ -72,92 +72,81 @@ export function HeroSearch({ className }: HeroSearchProps) {
     <div className={cn('w-full', className)}>
       <form onSubmit={handleSearch}>
         {/* Main search bar */}
-        <div className="bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden">
-          <div className="flex flex-col sm:flex-row">
-            {/* Location input */}
-            <div className="flex-1 flex items-center gap-3 px-4 py-3 border-b sm:border-b-0 sm:border-r border-gray-100">
-              <Search className="w-5 h-5 text-gray-400 flex-shrink-0" />
-              <input
-                type="text"
-                placeholder="City, neighborhood, ZIP, or address..."
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="flex-1 text-gray-800 placeholder-gray-400 text-sm outline-none bg-transparent"
-              />
+        {/* Main search bar - Slim Production Style */}
+        <div className="bg-white p-1 rounded-[3px] shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-px">
+          {/* Location Search */}
+          <div className="relative flex-grow min-w-0">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
+              <Search className="w-4 h-4 text-gray-400" />
             </div>
-
-            {/* Price filter */}
-            <div className="flex items-center sm:border-r border-gray-100">
-              <div className="relative flex-1 sm:w-28">
-                <select
-                  value={minPrice}
-                  onChange={(e) => setMinPrice(e.target.value)}
-                  className="w-full appearance-none px-3 py-3 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-7"
-                  aria-label="Minimum price"
-                >
-                  {PRICE_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-1 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-              </div>
-              <span className="text-gray-300 px-1">–</span>
-              <div className="relative flex-1 sm:w-28">
-                <select
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(e.target.value)}
-                  className="w-full appearance-none px-3 py-3 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-7"
-                  aria-label="Maximum price"
-                >
-                  {MAX_PRICE_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-1 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-              </div>
-            </div>
-
-            {/* Beds */}
-            <div className="relative sm:w-24 border-r border-gray-100">
-              <select
-                value={beds}
-                onChange={(e) => setBeds(e.target.value)}
-                className="w-full appearance-none px-3 py-3 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-7"
-                aria-label="Minimum bedrooms"
-              >
-                {BEDS_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.value ? `${o.label} Beds` : 'Beds'}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="absolute right-1 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-            </div>
-
-            {/* Property Type */}
-            <div className="relative sm:w-36 border-r border-gray-100">
-              <select
-                value={propertyType}
-                onChange={(e) => setPropertyType(e.target.value)}
-                className="w-full appearance-none px-3 py-3 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-7"
-                aria-label="Property type"
-              >
-                {TYPE_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-              <ChevronDown className="absolute right-1 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-            </div>
-
-            {/* Search button */}
-            <button
-              type="submit"
-              className="flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-600 text-white font-semibold px-6 py-3 transition-colors duration-150 sm:rounded-none sm:rounded-r-xl"
-            >
-              <Search className="w-4 h-4" />
-              <span>Search</span>
-            </button>
+            <input
+              type="text"
+              placeholder="Address, City, Zip, or Neighborhood"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="w-full pl-10 pr-4 py-3.5 text-sm text-gray-900 placeholder-gray-400 bg-transparent outline-none"
+              aria-label="Search by address, city, zip, or neighborhood"
+            />
           </div>
+
+          <div className="h-6 w-px bg-gray-200 hidden sm:block mx-1" />
+
+          {/* Min Price */}
+          <div className="relative w-full sm:w-32">
+            <select
+              value={minPrice}
+              onChange={(e) => setMinPrice(e.target.value)}
+              className="w-full appearance-none px-4 py-3.5 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-8"
+              aria-label="Minimum price"
+            >
+              {PRICE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+          </div>
+
+          <div className="h-6 w-px bg-gray-200 hidden sm:block mx-1" />
+
+          {/* Max Price */}
+          <div className="relative w-full sm:w-32">
+            <select
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(e.target.value)}
+              className="w-full appearance-none px-4 py-3.5 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-8"
+              aria-label="Maximum price"
+            >
+              {MAX_PRICE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+          </div>
+
+          <div className="h-6 w-px bg-gray-200 hidden sm:block mx-1" />
+
+          {/* Property Type */}
+          <div className="relative w-full sm:w-40">
+            <select
+              value={propertyType}
+              onChange={(e) => setPropertyType(e.target.value)}
+              className="w-full appearance-none px-4 py-3.5 text-sm text-gray-700 bg-transparent outline-none cursor-pointer pr-8"
+              aria-label="Property type"
+            >
+              {TYPE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+          </div>
+
+          {/* Bold Production Search button */}
+          <button
+            type="submit"
+            className="flex items-center justify-center gap-2 bg-[#004F7B] hover:bg-[#003d5e] text-white font-bold px-10 py-3.5 rounded-[3px] transition-all duration-150 whitespace-nowrap uppercase tracking-widest text-xs"
+          >
+            <span>SEARCH</span>
+          </button>
         </div>
 
         {/* Advanced search toggle */}
@@ -207,17 +196,17 @@ export function HeroSearch({ className }: HeroSearchProps) {
                 />
               </div>
               <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
-                <input type="checkbox" className="rounded accent-blue-500" />
+                <input type="checkbox" className="rounded accent-blue" />
                 Pool
               </label>
               <label className="flex items-center gap-2 text-white text-sm cursor-pointer">
-                <input type="checkbox" className="rounded accent-blue-500" />
+                <input type="checkbox" className="rounded accent-blue" />
                 Garage
               </label>
             </div>
             <button
               type="submit"
-              className="mt-4 bg-blue-700 hover:bg-blue-600 text-white font-semibold px-6 py-2 rounded-md text-sm transition-colors"
+              className="mt-4 bg-blue hover:bg-blue/90 text-white font-semibold px-6 py-2 rounded-md text-sm transition-colors"
             >
               Apply Filters
             </button>

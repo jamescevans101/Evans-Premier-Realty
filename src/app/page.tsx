@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { HeroSearch } from '@/components/home/HeroSearch'
 import { ListingCard } from '@/components/listing/ListingCard'
-import { searchListingsFromDB } from '@/lib/supabase'
+import { searchListings } from '@/lib/simplyrets'
 
 export const metadata: Metadata = {
   title: 'Evans Premier Realty Group | San Antonio Real Estate | James Evans',
@@ -35,12 +35,12 @@ const NAR_LOGO       = `${WP}/2025/12/nar_membershipmark_white.png`
 const SITE_LOGO      = `${WP}/2025/07/Brokered-By-Tansparenet-Blacksvg.svg`
 
 const FEATURED_AREAS = [
-  { slug: 'alamo-ranch',    name: 'Alamo Ranch / Far West Side', description: 'Master-planned living with top NISD schools and easy access to SeaWorld & Toyota.',          image: '/images/neighborhoods/alamo-ranch.jpg' },
-  { slug: 'alamo-heights',  name: 'Alamo Heights',               description: "San Antonio's most prestigious inner-loop address with AHISD schools.",                       image: '/images/neighborhoods/alamo-heights.jpg' },
-  { slug: 'helotes',        name: 'Helotes',                     description: 'Hill Country character minutes from the city, with wide lots and scenic views.',              image: '/images/neighborhoods/helotes.jpg' },
-  { slug: 'boerne',         name: 'Boerne',                      description: 'Authentic Texas Hill Country small-town living with coveted Boerne ISD schools.',             image: '/images/neighborhoods/boerne.jpg' },
-  { slug: 'stone-oak',      name: 'Stone Oak',                   description: "North SA's premier established suburb — top schools, premium amenities, easy 281 access.",   image: '/images/neighborhoods/stone-oak.jpg' },
-  { slug: 'the-dominion',   name: 'The Dominion',                description: "San Antonio's premier gated luxury community with a championship golf course.",               image: '/images/neighborhoods/the-dominion.jpg' },
+  { slug: 'far-west-side', name: 'Alamo Ranch / Far West Side', description: 'Master-planned living with top NISD schools and easy access to SeaWorld & Toyota.', image: '/images/neighborhoods/alamo-ranch.jpg' },
+  { slug: 'alamo-heights', name: 'Alamo Heights', description: "San Antonio's most prestigious inner-loop address with AHISD schools.", image: '/images/neighborhoods/alamo-heights.jpg' },
+  { slug: 'helotes', name: 'Helotes', description: 'Hill Country character minutes from the city, with wide lots and scenic views.', image: '/images/neighborhoods/helotes.jpg' },
+  { slug: 'boerne', name: 'Boerne', description: 'Authentic Texas Hill Country small-town living with coveted Boerne ISD schools.', image: '/images/neighborhoods/boerne.jpg' },
+  { slug: 'stone-oak', name: 'Stone Oak', description: "North SA's premier established suburb — top schools, premium amenities, easy 281 access.", image: '/images/neighborhoods/stone-oak.jpg' },
+  { slug: 'the-dominion', name: 'The Dominion', description: "San Antonio's premier gated luxury community with a championship golf course.", image: '/images/neighborhoods/the-dominion.jpg' },
 ]
 
 const SELLING_PROPS = [
@@ -58,8 +58,8 @@ const WHY_ME = [
 
 async function getFeaturedListings() {
   try {
-    const result = await searchListingsFromDB({ status: 'Active', limit: 3, sortBy: 'newest' })
-    return result.listings
+    const listings = await searchListings({ status: 'Active', limit: 3, sortBy: 'newest' })
+    return listings
   } catch { return [] }
 }
 
@@ -83,9 +83,9 @@ export default async function HomePage() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20">
           <div className="max-w-4xl">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4">
+            <h1 className="h1-hero text-white mb-4">
               Real Estate{' '}
-              <span className="text-[#1B6EC2]">Tailored to You</span>
+              <span className="text-blue">Tailored to You</span>
             </h1>
             <p className="text-xl sm:text-2xl text-white/85 font-medium mb-10">
               Your Needs, Your Goals, Your Best Move Yet
@@ -96,10 +96,10 @@ export default async function HomePage() {
             <div className="mt-6">
               <Link
                 href="/sell"
-                className="inline-flex items-center gap-2 bg-[#1B6EC2] hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-md uppercase tracking-wide text-sm transition-colors duration-150"
+                className="inline-flex items-center gap-2 bg-blue hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-md uppercase tracking-wide text-sm transition-colors duration-150 shadow-lg shadow-blue/20"
               >
                 <Home className="w-4 h-4" />
-                Whats My Home Actually Worth?
+                What&apos;s My Home Actually Worth?
               </Link>
             </div>
           </div>
@@ -185,7 +185,7 @@ export default async function HomePage() {
 
               {/* Credentials */}
               <div className="flex flex-wrap gap-3 mb-8">
-                {['REALTOR®', 'License #829730', 'NAR Member', 'Elder'].map((b) => (
+                {['REALTOR®', 'License #829730', 'NAR Member'].map((b) => (
                   <span key={b} className="flex items-center gap-1.5 text-sm bg-white/10 text-white px-3 py-1.5 rounded-full border border-white/20">
                     <CheckCircle2 className="w-3.5 h-3.5 text-light-blue" />{b}
                   </span>
@@ -292,71 +292,68 @@ export default async function HomePage() {
       )}
 
       {/* ── FEATURED AREAS ───────────────────────────────────────────────── */}
-      <section className="py-16 bg-navy">
+      <section className="py-24 bg-navy">
         <div className="section-container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-              Explore San Antonio&apos;s Most Sought After Communities
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-4 uppercase tracking-tight">
+              Explore San Antonio’s Most Sought After Communities
             </h2>
-            <p className="text-light-blue max-w-2xl mx-auto">
-              Moving isn&apos;t one-size-fits-all. I&apos;ve hand-picked the best of
-              San Antonio to help you narrow down your search with local insight.
+            <p className="text-blue text-lg max-w-2xl mx-auto font-medium">
+              Moving isn&apos;t one-size-fits-all. I&apos;ve hand-picked the best of San Antonio to help you narrow down your search with local insight.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {FEATURED_AREAS.map((area) => (
               <Link
                 key={area.slug}
                 href={`/neighborhoods/${area.slug}`}
-                className="group relative rounded-xl overflow-hidden aspect-[4/3] block"
+                className="group relative rounded-[4px] overflow-hidden aspect-[4/3] block shadow-xl"
               >
                 <Image
                   src={area.image}
-                  alt={`${area.name} real estate — San Antonio, TX`}
+                  alt={area.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-card-gradient" />
-                <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <h3 className="text-white font-bold text-lg leading-tight">{area.name}</h3>
-                  <p className="text-white/70 text-sm mt-1 leading-snug line-clamp-2">{area.description}</p>
-                  <span className="inline-flex items-center gap-1 text-light-blue text-sm font-medium mt-2 group-hover:gap-2 transition-all">
-                    Explore Area <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+                <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
+                  <h3 className="text-white font-bold text-4xl sm:text-5xl uppercase tracking-wider transition-transform duration-300 group-hover:scale-110 drop-shadow-lg">
+                    {area.name.includes('/') ? area.name.split(' / ')[0] : area.name}
+                  </h3>
                 </div>
               </Link>
             ))}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="text-center mt-16 font-roboto-slab">
             <Link
               href="/search"
-              className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white text-white font-semibold px-8 py-3.5 rounded-lg transition-colors duration-150"
+              className="inline-flex items-center gap-2 bg-transparent border-2 border-blue/30 hover:border-blue text-white font-extrabold px-10 py-4 rounded-xl transition-all duration-300 group"
             >
               Explore All San Antonio Areas
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────────────────────────── */}
-      <section className="py-16 bg-[#1B6EC2]">
-        <div className="section-container text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+      <section className="py-24 bg-blue relative overflow-hidden">
+        <div className="absolute inset-0 bg-navy/10" />
+        <div className="section-container text-center relative z-10">
+          <h2 className="text-4xl sm:text-6xl font-extrabold text-white mb-6 uppercase tracking-tight">
             Your search doesn&apos;t stop here.
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-            Dive into our full interactive map to discover hidden gems across the
-            entire region — or schedule a strategy call to talk about your goals.
+          <p className="text-white/90 text-xl font-medium mb-10 max-w-3xl mx-auto leading-relaxed">
+            Dive into our full interactive map to discover hidden gems across the entire region — or schedule a strategy call to talk about your goals.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/search" className="bg-white text-[#1B6EC2] hover:bg-gray-100 font-bold px-8 py-3.5 rounded-lg transition-colors">
+            <Link href="/search" className="bg-white text-blue hover:bg-gray-100 font-extrabold px-10 py-4 rounded-xl transition-all shadow-xl shadow-navy/20">
               Start Your Search
             </Link>
-            <Link href="/contact" className="border-2 border-white text-white hover:bg-white/10 font-semibold px-8 py-3.5 rounded-lg transition-colors">
+            <Link href="/contact" className="bg-navy text-white hover:bg-navy/80 font-extrabold px-10 py-4 rounded-xl transition-all shadow-xl shadow-navy/20">
               Schedule Your Strategy Call
             </Link>
           </div>

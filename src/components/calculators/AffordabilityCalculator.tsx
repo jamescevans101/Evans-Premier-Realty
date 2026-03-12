@@ -168,7 +168,7 @@ export function AffordabilityCalculator() {
 
         {/* Results */}
         <div className="space-y-4">
-          <div className="bg-navy rounded-xl p-5 text-center">
+          <div className="bg-navy rounded-xl p-5 text-center shadow-lg shadow-navy/20">
             <p className="text-white/60 text-sm mb-1">Max Home Price</p>
             <p className="text-4xl font-extrabold text-white">{fmt(results.maxHomePrice)}</p>
             <p className="text-white/40 text-xs mt-1">based on 28/36 rule</p>
@@ -180,7 +180,7 @@ export function AffordabilityCalculator() {
               <p className="text-xs text-green-700 font-medium">Conservative</p>
               <p className="text-xl font-bold text-green-800 mt-0.5">{fmt(results.conservativeHome)}</p>
             </div>
-            <div className="bg-blue/5 rounded-xl p-4 text-center border border-blue/20">
+            <div className="bg-blue/10 rounded-xl p-4 text-center border border-blue/20">
               <DollarSign className="w-5 h-5 text-blue mx-auto mb-1" />
               <p className="text-xs text-blue font-medium">Est. Monthly</p>
               <p className="text-xl font-bold text-navy mt-0.5">{fmt(results.totalMonthlyPayment)}</p>

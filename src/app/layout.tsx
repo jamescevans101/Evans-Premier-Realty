@@ -1,13 +1,20 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Roboto, League_Spartan } from 'next/font/google'
 import './globals.css'
 import { Navigation } from '@/components/layout/Navigation'
 import { Footer } from '@/components/layout/Footer'
 import { PostHogProvider } from '@/components/providers/PostHogProvider'
 
-const inter = Inter({
+const roboto = Roboto({
+  weight: ['400', '500'],
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-roboto',
+  display: 'swap',
+})
+
+const leagueSpartan = League_Spartan({
+  subsets: ['latin'],
+  variable: '--font-league-spartan',
   display: 'swap',
 })
 
@@ -78,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${roboto.variable} ${leagueSpartan.variable}`}>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <PostHogProvider>
           <Navigation />
